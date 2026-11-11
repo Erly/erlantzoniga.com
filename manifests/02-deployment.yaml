@@ -12,7 +12,6 @@ spec:
       app: erlantz-cv
   template:
     metadata:
-      name: erlantz-cv
       labels:
         app: erlantz-cv
     spec:
@@ -26,5 +25,23 @@ spec:
             - name: http
               containerPort: 80
               protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
       restartPolicy: Always
-      
